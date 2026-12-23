@@ -1,0 +1,39 @@
+# Local data, SSH credentials and backups
+/data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+client_key*
+admin_invite.txt
+known_hosts
+pgpass
+*.log
+
+# Desktop and frontend build outputs
+/build/
+/dist/
+*.exe
+*.spec
+algorithm/frontend/node_modules/
+algorithm/frontend/dist/
+*.tsbuildinfo
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local course materials and earlier drafts
+/requirements/
+/readme/version_1/

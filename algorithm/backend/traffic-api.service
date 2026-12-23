@@ -1,0 +1,21 @@
+[Unit]
+Description=Traffic equipment FastAPI
+After=postgresql@16-main.service
+Wants=postgresql@16-main.service
+
+[Service]
+User=traffic-api
+WorkingDirectory=/opt/traffic-api
+Environment=PGHOST=127.0.0.1 PGPORT=5432 PGDATABASE=traffic_db PGUSER=traffic_app
+Environment=PGPASSFILE=/etc/traffic-api/pgpass
+ExecStart=/opt/traffic-api/venv/bin/uvicorn api:app --host 127.0.0.1 --port 8416 --no-access-log --no-proxy-headers
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
